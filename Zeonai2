@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeon AI | Premium Glass-Grade Trading Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root{
+  --accent-primary: #7B68EE;
+  --accent-secondary: #9370DB;
+  --accent-glow: rgba(123, 104, 238, 0.6);
+  --radius: 20px; 
+  --trans: .5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --blur: blur(25px);
+  --shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.2);
+  --card-border-highlight: rgba(255, 255, 255, 0.35);
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --bg-overlay: linear-gradient(135deg, rgba(20, 15, 45, 0.9), rgba(10, 5, 25, 0.95));
+  --toggle-bg: rgba(255, 255, 255, 0.15);
+  --toggle-border: rgba(255, 255, 255, 0.25);
+}
+
+.light-theme {
+  --accent-primary: #7B68EE;
+  --accent-secondary: #9370DB;
+  --accent-glow: rgba(123, 104, 238, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.4);
+  --card-border: rgba(255, 255, 255, 0.5);
+  --card-border-highlight: rgba(255, 255, 255, 0.7);
+  --text-primary: #1A1A2E;
+  --text-secondary: rgba(26, 26, 46, 0.8);
+  --bg-overlay: linear-gradient(135deg, rgba(230, 225, 255, 0.9), rgba(245, 240, 255, 0.95));
+  --toggle-bg: rgba(255, 255, 255, 0.5);
+  --toggle-border: rgba(255, 255, 255, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(123, 104, 238, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(147, 112, 219, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(106, 90, 205, 0.1) 0%, transparent 50%),
+    url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1920&q=80") center/cover fixed;
+  padding: 24px;
+  transition: all 0.6s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  z-index: 0;
+  transition: all 0.6s ease;
+}
+
+/* Advanced Glass Card */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  backdrop-filter: var(--blur) saturate(200%);
+  -webkit-backdrop-filter: var(--blur) saturate(200%);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-shadow: 
+    var(--shadow),
+    0 16px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  transition: all var(--trans);
+  overflow: hidden;
+}
+
+/* Advanced Glass Reflection Effects */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.5), 
+    transparent
+  );
+  z-index: 3;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: 
+    linear-gradient(
+      45deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 20%
+    );
+  transform: rotate(25deg);
+  z-index: -1;
+  animation: shimmer 8s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { transform: rotate(25deg) translateX(-10%) translateY(-10%); }
+  100% { transform: rotate(25deg) translateX(10%) translateY(10%); }
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: var(--card-border-highlight);
+  box-shadow: 
+    var(--shadow),
+    0 24px 60px rgba(0, 0, 0, 0.3),
+    0 0 80px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Typography */
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Advanced Button Design */
+.btn {
+  align-self: flex-start;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 6px 20px rgba(123, 104, 238, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.7s;
+  z-index: -1;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+
+.btn:hover {
+  background: transparent;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    0 10px 30px rgba(123, 104, 238, 0.6),
+    0 0 40px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover::after {
+  opacity: 1;
+}
+
+/* Screen Management */
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* List Styling */
+ul {
+  margin-left: 20px;
+}
+
+li {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: var(--text-secondary);
+  position: relative;
+  padding-left: 12px;
+  transition: all 0.3s ease;
+}
+
+li:hover {
+  color: var(--text-primary);
+  transform: translateX(5px);
+}
+
+li::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
+  transition: all 0.3s ease;
+}
+
+li:hover::before {
+  transform: scale(1.5);
+  box-shadow: 0 0 15px var(--accent-primary);
+}
+
+/* Step Indicators */
+.step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.step:hover {
+  color: var(--text-primary);
+  transform: translateX(5px);
+}
+
+.step span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 15px var(--accent-primary);
+  transition: all 0.3s ease;
+}
+
+.step:hover span {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px var(--accent-primary);
+}
+
+/* QR Code Styling */
+.qr {
+  width: 300px;
+  height: 300px;
+  margin: 16px auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(123, 104, 238, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.qr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(123, 104, 238, 0.1), rgba(147, 112, 219, 0.1));
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.qr:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(123, 104, 238, 0.5);
+}
+
+.qr:hover::before {
+  opacity: 1;
+}
+
+.qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+/* Back Link */
+.back {
+  font-size: 15px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-top: 16px;
+  align-self: flex-start;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 8px 16px 8px 0;
+}
+
+.back::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  transition: width 0.3s ease;
+}
+
+.back:hover {
+  color: var(--accent-primary);
+  transform: translateX(-5px);
+}
+
+.back:hover::before {
+  width: 100%;
+}
+
+/* Help Row */
+.help-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.help-row a {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  padding: 12px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.help-row a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.7s;
+}
+
+.help-row a:hover {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(123, 104, 238, 0.4);
+}
+
+.help-row a:hover::before {
+  left: 100%;
+}
+
+/* Logo Top */
+.logo-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.logo-top img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: rgba(123, 104, 238, 0.15);
+  padding: 6px;
+  border: 1px solid rgba(123, 104, 238, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.logo-top:hover img {
+  transform: rotate(15deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(123, 104, 238, 0.5);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--toggle-bg);
+  color: var(--text-primary);
+  border: none;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--toggle-border);
+  transition: all 0.4s ease;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:hover {
+  background: var(--toggle-bg);
+  filter: brightness(1.3);
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Advanced Background Elements */
+.glass-orb {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1;
+  animation: float 25s infinite ease-in-out;
+  box-shadow: 
+    0 0 80px rgba(123, 104, 238, 0.1),
+    inset 0 0 40px rgba(255, 255, 255, 0.05);
+}
+
+.glass-orb-1 {
+  width: 400px;
+  height: 400px;
+  top: 5%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.glass-orb-2 {
+  width: 300px;
+  height: 300px;
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 8s;
+  animation-duration: 30s;
+}
+
+.glass-orb-3 {
+  width: 200px;
+  height: 200px;
+  top: 65%;
+  left: 15%;
+  animation-delay: 15s;
+  animation-duration: 35s;
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1); 
+  }
+  20% { 
+    transform: translate(40px, -40px) rotate(10deg) scale(1.1); 
+  }
+  40% { 
+    transform: translate(-30px, 30px) rotate(-10deg) scale(0.9); 
+  }
+  60% { 
+    transform: translate(20px, 40px) rotate(5deg) scale(1.05); 
+  }
+  80% { 
+    transform: translate(-20px, -30px) rotate(-5deg) scale(0.95); 
+  }
+}
+
+/* Particle Background */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+  animation: particle-float 20s infinite linear;
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Screen Transitions */
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+.screen.active {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Button Pulse Effect */
+@keyframes pulse-glow {
+  0% { 
+    box-shadow: 
+      0 6px 20px rgba(123, 104, 238, 0.4),
+      0 0 0 0 rgba(123, 104, 238, 0.6); 
+  }
+  70% { 
+    box-shadow: 
+      0 6px 20px rgba(123, 104, 238, 0.4),
+      0 0 0 20px rgba(123, 104, 238, 0); 
+  }
+  100% { 
+    box-shadow: 
+      0 6px 20px rgba(123, 104, 238, 0.4),
+      0 0 0 0 rgba(123, 104, 238, 0); 
+  }
+}
+
+.btn.pulse {
+  animation: pulse-glow 3s infinite;
+}
+
+/* Advanced Hover Effects */
+.hover-lift {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Create particles */
+function createParticles() {
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    
+    // Random properties
+    const size = Math.random() * 6 + 2;
+    const left = Math.random() * 100;
+    const animationDuration = Math.random() * 20 + 10;
+    const animationDelay = Math.random() * 20;
+    
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.left = `${left}%`;
+    particle.style.animationDuration = `${animationDuration}s`;
+    particle.style.animationDelay = `${animationDelay}s`;
+    
+    particlesContainer.appendChild(particle);
+  }
+}
+</style>
+</head>
+<body>
+<!-- Advanced Background Elements -->
+<div id="particles"></div>
+<div class="glass-orb glass-orb-1"></div>
+<div class="glass-orb glass-orb-2"></div>
+<div class="glass-orb glass-orb-3"></div>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="card">
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="logo-top">
+      <img src="https://i.ibb.co/4gKM6D0K/file-000000006c1c71faa0536effdada9719-1.png" alt="Zeon AI">
+      <h1>Zeon AI</h1>
+    </div>
+    <p>We build AI systems that analyse trades for you. Our mission: make every trader self-dependent — no fake gurus, no noise.</p>
+    <button class="btn pulse" onclick="go('select')">Explore Systems</button>
+    <div class="help-row">
+      <a href="https://wa.me/918840154742" target="_blank">WhatsApp</a>
+      <a href="https://t.me/zeon_x_Owner" target="_blank">Telegram</a>
+    </div>
+  </section>
+
+  <!-- SELECT -->
+  <section id="select" class="screen">
+    <h2>Select System</h2>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <button class="btn hover-lift" onclick="go('beginner')">Beginner – ₹50</button>
+      <button class="btn hover-lift" onclick="go('advance')">Advance – ₹190</button>
+      <button class="btn hover-lift" onclick="go('professional')">Professional – ₹780</button>
+    </div>
+    <a class="back" onclick="go('home')">← Back</a>
+  </section>
+
+  <!-- BEGINNER -->
+  <section id="beginner" class="screen">
+    <h2>Beginner System</h2>
+    <ul>
+      <li>AI-generated trade plans with entry, stop, target</li>
+      <li>Plain-language chart diagnostics</li>
+      <li>Multi-asset coverage: FX, crypto, indices, India markets</li>
+      <li>Unlimited queries, zero recurring cost</li>
+      <li>24-hour support SLA</li>
+    </ul>
+    <button class="btn hover-lift" onclick="go('payment','beginner')">Purchase – ₹50</button>
+    <a class="back" onclick="go('select')">← Back</a>
+  </section>
+
+  <!-- ADVANCE -->
+  <section id="advance" class="screen">
+    <h2>Advance System</h2>
+    <ul>
+      <li>High-probability AI setups with multi-time-frame confirmation</li>
+      <li>Dynamic risk-engine (position-size + R:R auto-calc)</li>
+      <li>Market-microstructure alerts (volume spikes, sweep detection)</li>
+      <li>Weekly quant-report & curated watch-list</li>
+      <li>Priority chat support (4 h SLA)</li>
+    </ul>
+    <button class="btn hover-lift" onclick="go('payment','advance')">Purchase – ₹190</button>
+    <a class="back" onclick="go('select')">← Back</a>
+  </section>
+
+  <!-- PROFESSIONAL -->
+  <section id="professional" class="screen">
+    <h2>Professional System</h2>
+    <ul>
+      <li>Real-time institutional flow tracking</li>
+      <li>AI-driven sentiment layer (options flow, dark-print analysis)</li>
+      <li>Portfolio-level optimisation & draw-down guardrails</li>
+      <li>API feed for custom execution algorithms</li>
+      <li>Direct line to quant team (1 h SLA)</li>
+    </ul>
+    <button class="btn hover-lift" onclick="go('payment','professional')">Purchase – ₹780</button>
+    <a class="back" onclick="go('select')">← Back</a>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="payment" class="screen">
+    <h2 id="payTitle">Checkout</h2>
+    <div class="step"><span>1</span><p>Open any UPI application</p></div>
+    <div class="step"><span>2</span><p>Scan & pay exact amount</p></div>
+    <div class="step"><span>3</span><p>Send success screenshot below</p></div>
+    <div class="qr hover-lift"><img id="payQR" src="" alt="UPI QR"></div>
+    <div style="display:flex;gap:16px">
+      <a class="btn hover-lift" href="https://wa.me/918840154742" target="_blank">WhatsApp</a>
+      <a class="btn hover-lift" href="https://t.me/zeon_x_Owner" target="_blank">Telegram</a>
+    </div>
+    <p style="font-size:14px;color:var(--text-secondary);margin-top:12px">Access is granted manually within 15 minutes of payment confirmation.</p>
+    <a class="back" onclick="go(lastScreen)">← Back</a>
+  </section>
+</div>
+
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+<audio id="hoverSound" src="https://assets.mixkit.co/sfx/preview/mixkit-software-interface-start-2574.mp3"></audio>
+<audio id="transitionSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-confirmation-914.mp3"></audio>
+
+<script>
+const screens = [...document.querySelectorAll('.screen')];
+let lastScreen = 'select';
+const payData = {
+  beginner:  { price:'₹50',    qr:'https://i.ibb.co/XfGdNYZK/Screenshot-2025-1129-012104.jpg' },
+  advance:   { price:'₹190',   qr:'https://i.ibb.co/1fbdGm42/Screenshot-2025-1129-021031.jpg' },
+  professional:{ price:'₹780', qr:'https://i.ibb.co/rGPNBbcR/Screenshot-2025-1129-021200.jpg' }
+};
+
+// Initialize theme
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
+  }
+}
+
+// Play sound effect
+function playSound(soundId) {
+  const sound = document.getElementById(soundId);
+  sound.currentTime = 0;
+  sound.volume = 0.4;
+  sound.play().catch(e => console.log("Audio play failed:", e));
+}
+
+// Navigation function with enhanced effects
+function go(id, tier){
+  playSound('transitionSound');
+  
+  // Add exit animation to current screen
+  const currentActive = document.querySelector('.screen.active');
+  if (currentActive) {
+    currentActive.style.animation = 'fadeInUp 0.4s ease reverse forwards';
+  }
+  
+  setTimeout(() => {
+    screens.forEach(s => {
+      s.classList.remove('active');
+      s.style.animation = '';
+    });
+    document.getElementById(id).classList.add('active');
+    
+    if(tier){
+      lastScreen = tier;
+      document.getElementById('payTitle').textContent = `Checkout – ${payData[tier].price}`;
+      document.getElementById('payQR').src = payData[tier].qr;
+    }
+  }, 200);
+}
+
+// Theme toggle function
+function toggleTheme(){
+  playSound('clickSound');
+  document.body.classList.toggle('light-theme');
+  localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+}
+
+// Add hover sound to buttons
+document.addEventListener('DOMContentLoaded', function() {
+  initTheme();
+  createParticles();
+  
+  // Add hover sound to all buttons
+  const buttons = document.querySelectorAll('.btn, .back, .help-row a, .theme-toggle');
+  buttons.forEach(button => {
+    button.addEventListener('mouseenter', () => {
+      playSound('hoverSound');
+    });
+  });
+  
+  // Add parallax effect to background orbs
+  document.addEventListener('mousemove', (e) => {
+    const orbs = document.querySelectorAll('.glass-orb');
+    const mouseX = e.clientX / window.innerWidth;
+    const mouseY = e.clientY / window.innerHeight;
+    
+    orbs.forEach((orb, index) => {
+      const speed = (index + 1) * 0.5;
+      const x = (mouseX - 0.5) * 20 * speed;
+      const y = (mouseY - 0.5) * 20 * speed;
+      
+      orb.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  });
+});
+</script>
+</body>
+</html>
